@@ -8,6 +8,12 @@
 
 - [x] 2.1 Compare two runs per mode, level, library and style, and list the queries whose first rank changed; refuse runs that differ in corpus, golden set, search settings, result limit or queries; verify in `compare-runs.test.ts`.
 
-## 3. Documentation
+## 3. Public source-code suite
 
-- [x] 3.1 Describe suites, per-arm stores and the comparison in `tests/search-accuracy/README.md`, and the script in `test/README.md`.
+- [x] 3.1 Accept the repository root as a source root; verify in `corpus.test.ts`.
+- [x] 3.2 Add the corpus manifest, 110 golden queries and a full-text baseline; verify that a full-text run finds every golden passage in one chunk and compares with its baseline.
+
+## 4. Documentation
+
+- [x] 4.1 Describe suites, per-arm stores and the comparison in `tests/search-accuracy/README.md`, and the script in `test/README.md`.
+- [x] 4.2 Describe the public code suite in `tests/search-accuracy/README.md`.

@@ -20,20 +20,28 @@ The store directory is named by the same key as the arm's vector file, `<model>-
 
 Each run already writes its full per-query scores. The comparison compares two of them and needs no store or provider. It refuses runs whose corpus hash, golden hash, search settings, result limit or query list differ, because any of them changes the numbers by itself, and runs without a scored mode in common. The two runs may differ in embedding model, in the code under test, or both.
 
+### 4. A public source-code suite
+
+`suites/public-code/` pins four public repositories to commits: google/gson and jhy/jsoup for Java, spf13/cobra and gin-gonic/gin for Go. Each source takes the repository root and lists the main source and the README, so a library holds code and documentation, and a golden page is the file's path in its repository. Tests, test data and examples are excluded. The golden set quotes short passages of these projects; its header names their licenses (Apache-2.0 and MIT), repositories and copyright holders.
+
 ## Program Design
 
 ```
 tests/search-accuracy/
 ~ paths.ts                # suitePaths(), availableSuites(), cachePaths().stores, storePath(model, dimension)
 ~ embedding-cache.ts      # modelCacheKey(model, dimension) names the vector file and the store
+~ corpus.ts               # root "." anchors include patterns at the repository root; sparsePatterns() exported
 ~ accuracy.eval.ts        # selects the suite, the store of the arm, fts without a model, reuse check
 + vector-coverage.ts      # holdsVectorForEveryChunk(dbPath)
 + compare-runs.ts         # compareRuns(a, b), readArm(path), IncomparableRunsError
 + compare-runs-cli.ts     # npm run evaluate:accuracy:compare -- <a/run.json> <b/run.json>
++ suites/public-code/     # corpus.yaml, golden.yaml, baseline.json
 ```
 
 `compareRuns` throws `IncomparableRunsError`, listing every difference, and the command prints it with exit status 1; a missing argument exits with 2.
 
 ## Risks
 
+- The public suite's golden set is a draft written by a language model and awaits review, and the suite is a second dataset to keep when splitters change.
+- The public suite's baseline holds the full-text mode only. Whoever runs the vector or hybrid mode with a model records it.
 - A model comparison ends with a failed run for the vector and hybrid modes, because the baseline of the suite was recorded with another model. The run still writes its `run.json` first.

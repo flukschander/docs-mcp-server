@@ -42,6 +42,20 @@ The benchmark SHALL keep a separate index for every embedding model and vector d
 - **WHEN** the run is limited to the full-text mode
 - **THEN** no embedding request is made
 
+### Requirement: Public Source-Code Suite
+
+The benchmark SHALL include a suite over the source code of public Java and Go projects, pinned to exact revisions like the documentation suite. A corpus source SHALL be able to take the whole repository, so that the source code and the documentation of one project are one library, and a golden passage names its page by the file's path in the repository.
+
+#### Scenario: Whole repository as a source
+- **GIVEN** a corpus source whose root is the repository itself
+- **WHEN** the corpus is fetched
+- **THEN** the files the source selects from the whole repository are indexed under that source's library
+
+#### Scenario: Golden passages are found
+- **GIVEN** the source-code suite
+- **WHEN** it runs
+- **THEN** every golden passage is found in one chunk of its page
+
 ### Requirement: Comparison of Two Runs
 
 The benchmark SHALL compare the results of two runs of one suite. For every mode both runs scored it SHALL report MRR, Hit@5 and nDCG@10 of each run and their difference, per level, at chunk and page level, broken down by library and query style, and list the queries whose first rank differs. It SHALL refuse runs that differ in corpus, golden set, search settings, result limit or scored queries, and runs that share no scored mode, and name every difference.

@@ -9,7 +9,10 @@ Today the corpus, golden set, baseline and results are fixed paths, every run in
 - The benchmark runs a suite chosen by name: a directory with a corpus manifest, a golden set, a baseline and a results directory. The documentation suite stays the default. The results can be written to another directory, so each arm of a comparison keeps its own.
 - Each embedding model and vector dimension indexes into a store of its own. A run that reuses an index reuses it only when it holds a vector for every chunk of the model being run.
 - A run that scores only the full-text mode indexes without an embedding model and never contacts a provider.
+- A corpus source can be a whole repository (its root), so one source combines the source code and the documentation of a project.
 - A comparison command reads the results of two runs of one suite and reports the difference per mode, level, library and query style, and the queries whose first rank changed. It refuses runs that do not share corpus, golden set and search settings.
+
+- A public code suite: the Java source of gson and jsoup and the Go source of cobra and gin, with 110 golden queries and a full-text baseline.
 
 ## Capabilities
 
@@ -19,6 +22,6 @@ Today the corpus, golden set, baseline and results are fixed paths, every run in
 
 ## Impact
 
-- `tests/search-accuracy/` only: path selection, the store location, the comparison command and the README. `package.json` gets the `evaluate:accuracy:compare` script.
+- `tests/search-accuracy/` only: path selection, the corpus checkout, the store location, the comparison command, the new suite and the README. `package.json` gets the `evaluate:accuracy:compare` script.
 - No change to `src/`, no new dependency, and `npm test` neither fetches a corpus nor runs a suite.
 - The default suite's store moves from `store/` to `store/<arm>/` in the cache, so the first run after the change indexes again. Checkouts and vectors are reused, and an old `store/documents.db` can be deleted.
