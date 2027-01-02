@@ -114,6 +114,7 @@ Deployment:
 - [Authentication](docs/infrastructure/authentication.md): protect the MCP endpoint with OAuth2/OIDC.
 - [Security](docs/infrastructure/security.md): trust boundaries and limits on what the scraper may reach.
 - [Telemetry](docs/infrastructure/telemetry.md): the usage events the server sends, and how to turn them off.
+- [Metrics](docs/infrastructure/metrics.md): the searches, jobs, pages and embedding calls the server records through OpenTelemetry.
 
 Internals:
 

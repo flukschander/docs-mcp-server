@@ -326,6 +326,7 @@ The headline metrics fail the run when they regress against a checked-in baselin
 - [Reverse Proxy Deployment](docs/infrastructure/reverse-proxy.md) - Serving under a public URL and path behind nginx or Traefik
 - [Security](docs/infrastructure/security.md) - Network and file access policy for scraping, and deployment controls
 - [Telemetry](docs/infrastructure/telemetry.md) - Privacy-first telemetry architecture
+- [Metrics](docs/infrastructure/metrics.md) - Searches, jobs, pages and embedding calls recorded through the OpenTelemetry API
 
 ### Setup and Guides
 
